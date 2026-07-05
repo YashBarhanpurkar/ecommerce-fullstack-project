@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration Page</title>
+    <link rel="stylesheet" href="/static/common.css">
+    <link rel="stylesheet" href="/static/registration.css">
+</head>
+<body>
+    <!-- The form should be of POST method and should direct to /registervalidate -->
+    <div id="container">
+        <h2>Registration Form</h2>
+        <form action="{{url_for('auth.regValidate')}}" method="POST" autocomplete="off">
+
+            <div class="input-group">
+                <label for="name">Name: </label>
+                <input type="text" id="name" name="Name"
+                maxlength="50" required title="Length of name must be under 50 characters">
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email: </label>
+                <input type="email" name="Email" id="email" required
+                minlength="3"
+                maxlength="64"
+                pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+                title="Email must contain username, @ symbol, and domain/email provider"
+                autocomplete="off">
+                {% block content %}<strong>{{msg}}</strong>{% endblock %}
+            </div>
+
+            <div class="input-group">
+                <label for="address">Address: </label>
+                <input type="text" name="Address" id="address" maxlength="100" autocomplete="off" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password: </label>
+                <input type="password" name="Password" id="password" pattern="^(?=.*\d)(?=.*[a-zA-Z])(?=.*[^a-zA-Z0-9])\S{8,}$"
+                title="Password must contain at least one number,
+                    one alphabet, one symbol, and be at
+                    least 10 characters long"
+                required
+                minlength="10"
+                maxlength="30"
+                autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password: </label>
+                <input type="password" name="ConfirmPassword" id="confirmPassword" required autocomplete="off"
+                pattern="^(?=.*\d)(?=.*[a-zA-Z])(?=.*[^a-zA-Z0-9])\S{8,}$"
+                title="Password must contain at least one number,
+                    one alphabet, one symbol, and be at
+                    least 10 characters long"
+                />
+            </div>
+
+            <div class="btn-container">
+                <input type="submit" class="btn" name="Register">
+            </div>
+
+            <p class="text-center"><a href="{{url_for('auth.login')}}">Already have an account ?</a></p>
+        </form>
+    </div>
+</body>
+</html>

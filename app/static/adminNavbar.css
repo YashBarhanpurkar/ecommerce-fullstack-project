@@ -1,0 +1,50 @@
+.topnav {
+	background-color: var(--color-nav-bg, #1e293b);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.topnav a {
+	color: #e2e8f0;
+	text-align: center;
+	padding: 16px 18px;
+	text-decoration: none;
+	font-size: 15px;
+	font-weight: 500;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.topnav a:hover {
+	background-color: rgba(255, 255, 255, 0.08);
+	color: #fff;
+}
+
+.topnav-right {
+	display: flex;
+	align-items: center;
+}
+
+.body-content {
+	max-width: 1100px;
+	margin: 30px auto;
+	padding: 0 20px;
+}
+
+@media (max-width: 700px) {
+	.topnav {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.topnav-right {
+		flex-direction: column;
+	}
+	.body-content {
+		margin-top: 15px;
+	}
+}

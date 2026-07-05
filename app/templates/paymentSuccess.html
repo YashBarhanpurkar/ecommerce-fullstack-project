@@ -1,0 +1,65 @@
+{% extends "customerLayout.html" %}
+{% block link %}
+<style>
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid rgb(0, 0, 0); /* Add borders around the table */
+}
+
+/* Style table header */
+th {
+    padding: 8px;
+    text-align: left;
+    background-color: #f2f2f2; /* Light gray background for headers */
+    border-bottom: 1px solid rgb(0, 0, 0); /* Add bottom border for headers */
+}
+
+/* Style table cells */
+td {
+    padding: 8px;
+    /* border-bottom: 1px solid rgb(0, 0, 0); Add bottom border for cells */
+}
+
+/* Style alternating rows */
+tbody tr:nth-child(even) {
+    background-color: #bbd2e2; /* Light gray background for even rows */
+}
+.payment-success{
+    margin-left: 20px;
+    margin-right: 20px;
+}
+.payment-success a{
+    margin-top: 20px;
+    text-decoration: none;
+}
+</style>
+{% endblock %}
+{% block title %}
+Payment Success
+{% endblock %}
+
+{% block content %}
+<div class="payment-success">
+    <h2>Payment Successful!</h2>
+    <p>Order ID: {{ orderId }}</p>
+    
+    <h3>Order Details:</h3>
+    <table>
+        <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+        </tr>
+        {% for orderDetail in orderDetails %}
+        <tr>
+            <td>{{ orderDetail[0] }}</td>
+            <td>{{ orderDetail[1] }}</td>
+            <td>{{ orderDetail[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <button><a href="{{ url_for('cart.userCart') }}">Back to My Cart</a></button>
+</div>
+{% endblock %}

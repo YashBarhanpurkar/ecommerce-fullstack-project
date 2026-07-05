@@ -1,0 +1,155 @@
+{% extends "adminLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/viewAllOrders.css">
+{% endblock %}
+
+{% block title %}
+View All Orders
+{% endblock %}
+
+{% block content %}
+<div class="orders-content">
+    <h1>View All Orders</h1>
+
+    <h2>Confirmed Orders</h2>
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Ordered Item</th>
+                <th>Ordered Date</th>
+                <th>Arriving Date</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in confirmed_orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[8] }}</td>
+                <td>{{ order[9] }}</td>
+                <td>{{ order[7] }}</td>
+                <td>
+                    <form action="{{ url_for('admin.orderToInTransit', productID=order[3], orderID=order[0]) }}" method="post">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <h2>In Transit Orders</h2>
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Ordered Item</th>
+                <th>Ordered Date</th>
+                <th>Arriving Date</th>
+                <th>Address</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in in_transit_orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[8] }}</td>
+                <td>{{ order[9] }}</td>
+                <td>{{ order[7] }}</td>
+                <td>
+                    <form action="{{ url_for('admin.orderToDelivered', productID=order[3], orderID=order[0]) }}" method="post">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Delivered Orders</h2>
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Ordered Item</th>
+                <th>Ordered Date</th>
+                <th>Delivered Date</th>
+                <th>Address</th>
+                <th>Feedback</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in delivered_orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[8] }}</td>
+                <td>{{ order[10] }}</td>
+                <td>{{ order[7] }}</td>
+                <td>{{ order[13] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Cancelled Orders</h2>
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Ordered Item</th>
+                <th>Ordered Date</th>
+                <th>Cancelled Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in cancelled_orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[8] }}</td>
+                <td>{{ order[11] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+
+    <h2>Returned Orders</h2>
+    <div class="table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Order Id</th>
+                <th>Ordered Item</th>
+                <th>Ordered Date</th>
+                <th>Returned Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in returned_orders %}
+            <tr>
+                <td>{{ order[0] }}</td>
+                <td>{{ order[1] }}</td>
+                <td>{{ order[8] }}</td>
+                <td>{{ order[12] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+{% endblock %}

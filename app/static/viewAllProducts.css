@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
+
+table td:last-child,
+table td:nth-last-child(2) {
+    white-space: nowrap;
+}
+
+/* Update form styles */
+
+.update-form-container {
+    margin: 20px auto;
+    position: relative;
+    max-width: 460px;
+    width: 100%;
+    background: var(--color-surface, #fff);
+    padding: 24px;
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.1));
+    font-family: 'Poppins', sans-serif;
+}
+
+.update-form-container h2 {
+    position: relative;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text, #1e293b);
+    margin-bottom: 20px;
+}
+
+.update-form-container h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    height: 3px;
+    width: 28px;
+    border-radius: 12px;
+    background: var(--color-primary, #4f46e5);
+}
+
+.update-form-container form {
+    margin-top: 35px;
+}
+
+.update-form-container form .input-group {
+    margin: 16px 0;
+}
+
+.update-form-container form .input-group input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn {
+    padding: 10px 18px;
+}
+
+@media (max-width: 700px) {
+    .update-form-container {
+        max-width: 90%;
+    }
+}

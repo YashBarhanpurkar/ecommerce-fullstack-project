@@ -1,0 +1,48 @@
+{% extends "customerLayout.html" %}
+{% block link %}
+<link rel="stylesheet" href="/static/userCart.css">
+{% endblock %}
+
+{% block title %}
+My Cart
+{% endblock %}
+
+{% block content %}
+<div class="cartPage">
+        {% if cart_items %}
+        <!-- Display cart items -->
+            <div class="cart">
+                {% for item in cart_items %}
+                <div class="cart-item">
+                    <img src="{{item[4]}}" class="card-img-top" alt="product-image">
+                    <h3>{{ item[1] }}</h3>
+                    <p>Price: {{ item[2] }}</p>
+                    <p>Quantity: 
+                        <form action="{{ url_for('cart.updateQuantity', product_id=item[0]) }}" method="post">
+                            <input type="number" name="quantity" value="{{ item[3] }}" min="1">
+                            <button type="submit">Update</button>
+                        </form>
+                    </p>
+                    <form action="{{ url_for('cart.removeFromCart', product_id=item[0]) }}" method="post">
+                        <button type="submit">Remove from Cart</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-cart">Your cart is empty.</p>
+        {% endif %}
+
+    <!-- Display user's address with an edit button -->
+    <div class="address">
+        <h2>Address:</h2>
+        <p>{{ user_address }}</p>
+        <a href="{{ url_for('customer.editAddress') }}"><button>Edit Address</button></a>
+        
+        <!-- Proceed to Payment button -->
+        <form action="{{ url_for('orders.paymentPage') }}" method="post">
+            <button type="submit">Proceed to Payment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

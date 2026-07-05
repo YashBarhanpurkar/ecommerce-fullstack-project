@@ -1,0 +1,36 @@
+{% extends "adminLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/viewCustomers.css">
+{% endblock %}
+
+{% block title %}
+View All Customers
+{% endblock %}
+
+{% block content %}
+<!-- Display all customers -->
+<div class="table-scroll">
+<table>
+    <thead>
+        <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer[0] }}</td>
+            <td>{{ customer[1] }}</td>
+            <td>{{ customer[2] }}</td>
+            <td>{{ customer[5] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+h2 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+h3.order-heading {
+    font-size: 17px;
+    margin-top: 26px;
+    margin-bottom: 10px;
+    color: var(--color-text-muted, #64748b);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+table {
+    width: 100%;
+}
+
+table td a {
+    color: var(--color-primary, #4f46e5);
+    text-decoration: none;
+}
+
+table td a:hover {
+    text-decoration: underline;
+}
+
+.dropdown-menu {
+    background-color: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,0.08));
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.dropdown-item {
+    color: var(--color-text, #1e293b);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm, 8px);
+    transition: background-color 0.15s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: var(--color-row-alt, #f1f5f9);
+}
+
+.orders-content {
+    margin: 0;
+}
+
+.orders-content form {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.orders-content input[type="text"] {
+    width: auto;
+    flex: 1;
+    min-width: 120px;
+}

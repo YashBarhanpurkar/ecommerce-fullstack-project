@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/common.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .result-box {
+            background: var(--color-surface, #fff);
+            padding: 24px 28px;
+            border-radius: var(--radius, 12px);
+            box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.1));
+            max-width: 420px;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-box">
+        <strong>Result of Data Base Transaction: </strong>{{ msg }}
+    </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+.profile-details{
+    max-width: 480px;
+    margin: 20px auto;
+    background-color: var(--color-surface, #fff);
+    padding: 28px;
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow, 0 1px 3px rgba(0,0,0,0.08));
+    font-size: 16px;
+}
+.profile-details h2 {
+    margin-top: 0;
+}
+.password-field{
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+.ack-input{
+    margin: 16px 0;
+}
+.ack-button button {
+    width: 100%;
+}

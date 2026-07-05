@@ -1,0 +1,126 @@
+{% extends "customerLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/paymentPage.css">
+{% endblock %}
+
+{% block title %}
+Payment Page
+{% endblock %}
+
+{% block content %}
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for message in messages %}
+        <div class="flash-message">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- Display cart items with total price -->
+<div class="cart">
+    {% for item in cart_items %}
+    <div class="cart-item">
+        <img src="{{item[3]}}" class="card-img-top" alt="product-image">
+        <h3>{{ item[0] }}</h3>
+        <p>Price: {{ item[1] }}</p>
+        <p>Quantity: {{ item[2] }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Display total price -->
+<div class="total-price">
+    <h2>Total Price: {{ total_price | round(2)}}</h2>
+</div>
+
+<main>
+    <!-- Display Mode of Payment options -->
+    <div class="payment-card">
+        <h2>Mode of Payment:</h2>
+        <label for="payment-mode">Select Mode of Payment:</label>
+        <div class="select-container">
+            <select id="payment-mode">
+                <option value="credit-card">Credit Card</option>
+                <option value="upi">UPI</option>
+            </select>
+        </div>
+
+        <div id="credit-card-details" class="payment-option" style="display: block">
+            <form id="creditCardPaymentForm" action="{{ url_for('orders.processPayment') }}" method="post" onsubmit="return validate_and_submit()">
+
+                <label for="card-no">Card No:</label>
+                <input type="text" id="card-no" name="cardNumber" minlength="16" required><br/>
+                <label for="card-holder-name">Card Holder Name:</label>
+                <input type="text" id="card-holder-name" name="cardHolderName" minlength="10" required><br/>
+                <label for="expiry-date">Expiry Date (MM/YY):</label>
+                <input type="text" id="expiry-date" name="expiryDate" pattern="\d{2}/\d{2}" required><br/>
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" minlength="3" maxlength="3" required><br/>
+                <div class="text-center">
+                    <input type="submit" value="Make Payment">
+                </div>
+            </form>
+            <p class="text-center"><a href="{{ url_for('cart.userCart') }}"><button>Back to My Cart</button></a></p>
+        </div>
+
+        <div id="upi-details" class="payment-option" style="display: none">
+            <form id="upiPaymentForm" action="{{ url_for('orders.processPayment') }}" method="post">
+                <label for="upi-id">UPI Id:</label><br/>
+                <input type="text" id="upi-id" name="upiId" required><br/>
+                <div class="text-center">
+                    <input type="submit" value="Make Payment">
+                </div>
+            </form>
+            <p class="text-center"><a href="{{ url_for('cart.userCart') }}"><button>Back to My Cart</button></a></p>
+        </div>
+
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const paymentModeSelect = document.getElementById('payment-mode');
+        const creditCardDetails = document.getElementById('credit-card-details');
+        const upiDetails = document.getElementById('upi-details');
+
+        paymentModeSelect.addEventListener('change', function() {
+            if (paymentModeSelect.value === 'credit-card') {
+                creditCardDetails.style.display = 'block';
+                upiDetails.style.display = 'none';
+            } else if (paymentModeSelect.value === 'upi') {
+                creditCardDetails.style.display = 'none';
+                upiDetails.style.display = 'block';
+            }
+        });
+    });
+
+    function validate_and_submit() {
+        return validateExpiryDate();
+    }
+
+    // Function to validate credit card expiry date
+    function validateExpiryDate() {
+        var expiryDate = document.getElementById('expiry-date').value;
+        var currentMonth = new Date().getMonth() + 1; // Add 1 to get current month (0-indexed)
+        var currentYear = new Date().getFullYear();
+
+        // Parse expiry date to get month and year
+        var expiryMonth = parseInt(expiryDate.substring(0, 2));
+        var expiryYear = parseInt(expiryDate.substring(3, 5)) + 2000; // Assuming the year is in YY format
+
+        // Check if expiry year is greater than or equal to current year
+        if (expiryYear > currentYear || (expiryYear === currentYear && expiryMonth >= currentMonth)) {
+            return true; // Expiry date is valid
+        } else {
+            alert('Credit card expired'); // Expiry date is invalid
+            return false;
+        }
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+.orders-content h1 {
+    margin-bottom: 8px;
+}
+
+.orders-content h2 {
+    font-size: 18px;
+    color: var(--color-text-muted, #64748b);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+
+.orders-content form {
+    margin: 0;
+}

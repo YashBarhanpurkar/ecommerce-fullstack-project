@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="/static/common.css">
+    <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+    <div class="container">
+
+        <div class="center">
+            <img src="/static/login.png" alt="Login Logo" width="150px" height="150px">
+        </div>
+
+        <div class="btn-container">
+            <h2>Login</h2>
+        </div>
+
+        <form method="post" action="{{url_for('auth.loginValidate')}}" id = "loginForm">
+
+            <div class="input-group">
+                <label for="userId">Username: </label>
+                <input type="text" id="userId" name="UserID" placeholder="Enter your User Id" pattern="[0-9]{7}" required/>
+            </div>
+
+            <div class="input-group">
+            <label for="password">Password: </label>
+            <input type="password" id="password" name="Password" placeholder="Enter your password" required/><br>
+            <strong>{{ msg }}</strong><br>
+            </div>
+
+            <div class="btn-container">
+            <input type="submit" class="btn" name="Login">
+            </div>
+
+            <p class="text-center"><a href="{{url_for('auth.register')}}">Don't have an account ?</a></p>
+
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% extends "customerLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/userHome.css">
+{% endblock %}
+
+{% block title %}
+Home Page
+{% endblock %}
+
+{% block content %}
+
+    <!-- Body of the page -->
+    <br><br>
+    <div class="Select-Category">
+        <label for="Categories">Choose a Category:</label>
+        <select name="Categories" id="Categories">
+            <option value="All Products">All Products</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Home Decor">Home Decor</option>
+            <option value="Stationary">Stationary</option>
+        </select>
+    </div>
+    <h1 class="heading">Product List</h1>
+    <div class="All-products">
+        <!-- Product cards will be dynamically generated here -->
+        {% for product in products %}
+            <div class="card" data-category="{{product[4]}}">
+                <img src="{{product[5]}}" class="card-img-top" alt="...">
+                <h1 class="card-title">{{product[1]}}</h1>
+                <p class="card-price">{{product[2]}}</p>
+                <p class="card-text">{{product[3]}}</p>
+                <p class="add-to-cart-success" id="product-{{ product[0] }}-success" style="display: none;">Product added successfully!</p>
+                <!-- Use a form to submit the product ID when "Add to Cart" is clicked -->
+                <form class="add-to-cart-form" action="{{ url_for('cart.addToCart', product_id=product[0]) }}" method="post">
+                    <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                </form>
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <script>
+        document.getElementById('Categories').addEventListener('change', function() {
+            var selectedCategory = this.value;
+            var productCards = document.querySelectorAll('.card');
+            
+            productCards.forEach(function(card) {
+                if (selectedCategory === 'All Products' || card.getAttribute('data-category') === selectedCategory) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        // Listen for form submissions and handle the response
+        document.querySelectorAll('.add-to-cart-form').forEach(function(form) {
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                var successMessage = this.closest('.card').querySelector('.add-to-cart-success');
+
+                fetch(this.getAttribute('action'), {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                    .then(function(response) {
+                        if (response.ok) {
+                            successMessage.style.display = 'block';
+                        }
+                    })
+                    .catch(function(error) {
+                        console.error('Error adding item to cart:', error);
+                    });
+            });
+        });
+    </script>
+
+{% endblock %}

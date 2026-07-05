@@ -1,0 +1,187 @@
+/*
+ * Shared design system: colors, spacing, and base element styles used
+ * across every page. Page-specific stylesheets are loaded after this
+ * one, so they can still override anything here when a page genuinely
+ * needs something different.
+ */
+
+:root {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+
+    --color-primary: #4f46e5;
+    --color-primary-hover: #4338ca;
+    --color-primary-light: #eef2ff;
+
+    --color-success: #16a34a;
+    --color-success-hover: #15803d;
+    --color-danger: #dc2626;
+    --color-danger-hover: #b91c1c;
+
+    --color-nav-bg: #1e293b;
+    --color-row-alt: #f1f5f9;
+
+    --radius: 12px;
+    --radius-sm: 8px;
+
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: var(--font-sans);
+}
+
+body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-text);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+p {
+    color: var(--color-text);
+}
+
+a {
+    color: var(--color-primary);
+}
+
+/* Buttons: covers plain <button>, <input type=submit/reset/button>. Page
+   CSS loaded after this file can still override colors where needed. */
+button,
+input[type="submit"],
+input[type="button"] {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: var(--color-primary-hover);
+}
+
+button:active,
+input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+input[type="reset"] {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+input[type="reset"]:hover {
+    background: var(--color-row-alt);
+}
+
+/* Form fields */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+label {
+    color: var(--color-text);
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    background: var(--color-surface);
+}
+
+th {
+    background: var(--color-row-alt);
+    color: var(--color-text);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+td {
+    padding: 10px 12px;
+    color: var(--color-text);
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--color-border);
+}
+
+tbody tr:hover {
+    background: var(--color-row-alt);
+}
+
+/* Utilities */
+.text-center {
+    text-align: center;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: var(--color-surface);
+}
+
+.table-scroll table {
+    width: 100%;
+}

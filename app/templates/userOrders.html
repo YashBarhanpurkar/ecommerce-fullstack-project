@@ -1,0 +1,190 @@
+{% extends "customerLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/userOrders.css">
+{% endblock %}
+
+{% block title %}
+My Orders
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-9">
+
+            <div class="dropdown">
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <a class="dropdown-item" href="#" onclick="showTable('all')">All Orders</a>
+                    <a class="dropdown-item" href="#" onclick="showTable('confirmed')">Confirmed Orders</a>
+                    <a class="dropdown-item" href="#" onclick="showTable('in_transit')">In Transit Orders</a>
+                    <a class="dropdown-item" href="#" onclick="showTable('delivered')">Delivered Orders</a>
+                    <a class="dropdown-item" href="#" onclick="showTable('cancelled')">Cancelled Orders</a>
+                </div>
+            </div>
+            <div class="orders-content">
+                <!-- Display welcome message -->
+                <h2>Welcome, {{ username }}</h2>
+
+                <!-- Confirmed Orders -->
+                <h3 id="confirmed-heading" class="order-heading">Confirmed Orders</h3>
+                <div class="table-scroll">
+                <table id="confirmed-table" class="table order-table">
+                    <thead>
+                        <tr>
+                            <th>Order Id</th>
+                            <th>Ordered item</th>
+                            <th>Ordered date</th>
+                            <th>Arriving date</th>
+                            <th>Address</th>
+                            <th>Update</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in confirmed_orders %}
+                        <tr>
+                            <td>{{ order[0] }}</td>
+                            <td>{{ order[1] }}</td>
+                            <td>{{ order[8] }}</td>
+                            <td>{{ order[9] }}</td>
+                            <td>{{ order[7] }}</td>
+                            <td>
+                                <form action="{{ url_for('orders.updateOrderAddress', productID=order[3], orderID=order[0]) }}" method="post">
+                                    <input type="text" name="newAddress" placeholder="Enter new address" required>
+                                    <button type="submit">Update</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form action="{{ url_for('orders.cancelOrder', productID=order[3], orderID=order[0]) }}" method="post">
+                                    <button type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+
+                <!-- In Transit Orders -->
+                <h3 id="in_transit-heading" class="order-heading">In Transit Orders</h3>
+                <div class="table-scroll">
+                <table id="in_transit-table" class="table order-table">
+                    <thead>
+                        <tr>
+                            <th>Order Id</th>
+                            <th>Ordered item</th>
+                            <th>Ordered date</th>
+                            <th>Arriving date</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in in_transit_orders %}
+                        <tr>
+                            <td>{{ order[0] }}</td>
+                            <td>{{ order[1] }}</td>
+                            <td>{{ order[8] }}</td>
+                            <td>{{ order[9] }}</td>
+                            <td>{{ order[7] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+
+                <!-- Delivered Orders -->
+                <h3 id="delivered-heading" class="order-heading">Delivered Orders</h3>
+                <div class="table-scroll">
+                <table id="delivered-table" class="table order-table">
+                    <thead>
+                        <tr>
+                            <th>Order Id</th>
+                            <th>Ordered item</th>
+                            <th>Ordered date</th>
+                            <th>Delivered date</th>
+                            <th>Address</th>
+                            <th>Feedback</th>
+                            <th>Return</th>
+                        </tr>
+                    </thead>
+                <tbody>
+                    {% for order in delivered_orders %}
+                    <tr>
+                        <td>{{ order[0] }}</td>
+                        <td>{{ order[1] }}</td>
+                        <td>{{ order[8] }}</td>
+                        <td>{{ order[10] }}</td>
+                        <td>{{ order[7] }}</td>
+                        <td>{{ order[13] }}</td>
+                        <td>
+                            <div id="feedback-{{ order[0] }}">
+                                <form id="feedback-form-{{ order[0] }}" action="{{ url_for('orders.submitFeedback', order_id=order[0], product_id=order[3]) }}" method="post">
+                                    <input type="text" name="feedback" placeholder="Enter feedback">
+                                    <button type="submit">Submit Feedback</button>
+                                </form>
+                            </div>
+                        </td>
+                        <td>
+                            <form action="{{ url_for('orders.returnOrder', productID=order[3], orderID=order[0]) }}" method="post">
+                                <button type="submit">Return</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+
+            <!-- Cancelled Orders -->
+            <h3 id="cancelled-heading" class="order-heading">Cancelled Orders</h3>
+            <div class="table-scroll">
+            <table id="cancelled-table" class="table order-table">
+                <thead>
+                    <tr>
+                        <th>Order Id</th>
+                        <th>Ordered item</th>
+                        <th>Ordered date</th>
+                        <th>Cancelled date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in cancelled_orders %}
+                    <tr>
+                        <td>{{ order[0] }}</td>
+                        <td>{{ order[1] }}</td>
+                        <td>{{ order[8] }}</td>
+                        <td>{{ order[11] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTable(category) {
+        // Hide all tables and headings
+        document.querySelectorAll('.order-table, .order-heading').forEach(function(element) {
+            element.style.display = 'none';
+        });
+
+        // Show the selected table and heading
+        if (category !== 'all') {
+            document.getElementById(category + '-table').style.display = 'table';
+            document.getElementById(category + '-heading').style.display = 'block';
+        } else {
+            document.querySelectorAll('.order-table').forEach(function(table) {
+                table.style.display = 'table';
+            });
+            document.querySelectorAll('.order-heading').forEach(function(heading) {
+                heading.style.display = 'block';
+            });
+        }
+    }
+</script>
+
+{% endblock %}

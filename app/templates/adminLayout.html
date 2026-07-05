@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Home Page{% endblock %}</title>
+    <link rel="stylesheet" href="/static/common.css" />
+    <link rel="stylesheet" href="/static/adminNavbar.css" />
+    {% block link %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="topnav">
+        <a href="{{ url_for('admin.adminConsole')}}">Home</a>
+        <a href="{{ url_for('admin.addProduct')}}">Add Products</a>
+        <a href="{{ url_for('admin.viewAllProducts')}}">View All Products</a>
+        <a href="{{ url_for('admin.viewCustomers')}}">View All Customers</a>
+        <a href="{{ url_for('admin.viewAllOrders')}}">View All Orders</a>
+        <!-- The Welcome user part should be on the right side -->
+        <div class="topnav-right">
+            <a href="#">Welcome {{session['adminName']}}</a>
+            <a href="#" onclick="confirmLogout()">Logout</a>
+        </div>
+    </nav>
+
+    <main class="body-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script>
+        function confirmLogout() {
+            // Prompt the user with a confirmation dialog
+            var confirmLogout = confirm("Are you sure you want to logout?");
+            if (confirmLogout) {
+                // Redirect to the logout URL
+                window.location.href = "{{ url_for('auth.logout') }}";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

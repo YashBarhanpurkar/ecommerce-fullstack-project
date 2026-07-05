@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg, #f8fafc);
+    font-family: var(--font-sans, Arial, sans-serif);
+}
+
+.acknowledgement-box {
+    width: 360px;
+    background-color: var(--color-surface, #fff);
+    padding: 28px;
+    border-radius: var(--radius, 12px);
+    box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.1));
+    font-size: 17px;
+}
+
+.acknowledgement-line {
+    padding-bottom: 12px;
+}
+
+.acknowledgement-login-btn {
+    margin-top: 10px;
+    width: 100%;
+}

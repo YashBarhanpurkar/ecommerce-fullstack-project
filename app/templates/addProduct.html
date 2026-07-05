@@ -1,0 +1,76 @@
+{% extends "adminLayout.html" %}
+
+{% block link %}
+<link rel="stylesheet" href="/static/common.css">
+<link rel="stylesheet" href="/static/addProduct.css">
+{% endblock %}
+
+{% block title %}
+Add Products
+{% endblock %}
+
+{% block content %}
+<!-- Body of the page -->
+<div class="wrapper">
+    <h2>Add Product Details</h2>
+    <form id="addProductForm" action="{{ url_for('admin.addProductProcess') }}" method="POST">
+        <div class="input-group">
+            <input type="text" placeholder="Enter Product Name" id="productName" name="productName" maxlength="50"
+                required>
+        </div>
+
+        <div class="input-group">
+            <input type="number" placeholder="Enter Product Price" id="productPrice" name="productPrice" step="0.01"
+                required>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="productCategory" placeholder="Enter Product Category" name="productCategory"
+                required>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="productDescription" placeholder="Enter Product Description" name="productDescription"
+                maxlength="200" required>
+        </div>
+
+        <!-- Need to decide whether to upload file or text -->
+        <div class="input-group">
+            <input type="text" id="productImage" class="image-input" placeholder="Upload image" name="productImage" required>
+        </div>
+
+        <div class="input-group button">
+            <input type="submit" value="Add Product">
+        </div>
+        <div>
+            <input type="reset" value="Reset" class="reset-btn">
+        </div>
+
+        <div class="text-center">
+            <div id="ackMessage" style="display: none;">
+                <p class="success-message">Product Added Successfully.</p>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("addProductForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var form = event.target;
+        var formData = new FormData(form);
+
+        fetch(form.action, {
+            method: form.method,
+            body: formData
+        })
+            .then(response => {
+                // Display acknowledgment message
+                document.getElementById("ackMessage").style.display = "block";
+                // Reset the form
+                form.reset();
+            })
+            .catch(error => console.error('Error:', error));
+    });
+</script>
+{% endblock %}
